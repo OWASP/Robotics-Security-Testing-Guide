@@ -87,7 +87,7 @@
 
 ### 3.8 Command Authority and Arbitration (`RSTG-CMDA`)
 
-- 3.8.0 Overview
+- 3.8.0 [Overview](3-Robotics_Security_Testing/08-Command_Authority_and_Arbitration/00-Overview.md)
 - 3.8.1 Command Source Inventory and Trust Tiers
 - 3.8.2 Teleoperation Channel Security
 - 3.8.3 Priority Arbitration and Conflicting Command Resolution
