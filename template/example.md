@@ -41,7 +41,7 @@ Methods for information gathering and network/physical environment sniffing with
 
 Payload injection, terminal commands, and exploit scripts. (Include actual code snippets, commands, and expected terminal outputs).
 
-### White-Box / Source Code Analysis:
+### Configuration and Source Code Review:
 
 Reviewing source code, configuration files (e.g., ROS `launch` files or `permissions.xml`), firmware reverse engineering, and static analysis to identify flaws.
   
