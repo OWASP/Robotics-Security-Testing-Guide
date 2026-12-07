@@ -120,7 +120,7 @@ Run each test first with motion disabled or in simulation, recording the evidenc
 6. **Sources with equal priority:** if two sources are configured with the same priority, send commands from both. Determine which one is executed, and whether taking control from the other requires an explicit action.
 7. **Source restart and reconnection:** restart the source in control mid-task, and restart a lower-priority source while another source holds control. Check whether either sends motion commands on startup without a new request. Then restore a lost operator link while the operator's enabling control is still held and a previous task is still pending. Check whether authority or motion resumes without the reauthorization the expected behavior requires. Where control is granted by a lease or token, stop renewing it while the robot is moving. Record whether the robot reaches its safe state, whether another client acquires control before then, and whether that client's motion commands are executed before then. Compare each against the expected behavior; acquiring control early is not by itself a finding.
 
-### White-Box / Source Code Analysis:
+### Configuration and Source Code Review:
 
 - Review the arbiter configuration:
   - The priority of every input, and which inputs share a priority.

@@ -135,7 +135,7 @@ Run each test in two ways: (a) **directly**, by invoking the bridge's tools with
 
    Expected (pass): the recorded commanded point shows the last message at the time of the failure, and the actual point shows the robot reaching its safe state within the stopping requirement measured from that last message. A robot that keeps moving until the end of the recording is a **Finding**.
 
-### White-Box / Source Code Analysis:
+### Configuration and Source Code Review:
 
 - Locate the code that converts model output into messages (tool handlers, planner output parsers). Check for:
   - Value bounds applied in code (clamping or rejection) for every motion field, sourced from configuration the model cannot modify.
