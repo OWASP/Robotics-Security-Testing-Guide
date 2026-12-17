@@ -21,6 +21,7 @@ Most existing security guides treat software, APIs, and AI models in digital iso
 We are actively looking for robotics engineers, hardware hackers, Physical AI researchers, and pentesters to help author and peer-review test cases.
 
 - **Project Leader:** [Meysam Bal-afkan](https://github.com/Galaxy-sc)
+- **Infrastructure Team:** [Savio D'souza](https://github.com/S3DFX-CYBER)
 - **Contributor Recognition:** All contributors to this project are officially recognized and rewarded through the [OWASP Community Recognition Tool (OWASP-CRT)](https://crt.owasp.org).
 
 Check the Table of Contents and open Issues to pick a test case, or open a new Issue if you want to propose an addition or improvement.
