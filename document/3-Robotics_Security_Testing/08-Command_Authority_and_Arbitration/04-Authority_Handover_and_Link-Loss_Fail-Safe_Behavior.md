@@ -57,7 +57,8 @@ A common failure is implicit fallback. A priority-based arbiter forwards command
 2. **Collect evidence at each point, with timestamps on a common clock** (use simulation time where available): the commands each source sent (1), the arbiter's output (2), the final controller input (3), and actual motion (4) from simulator ground-truth pose, joint states, or odometry computed from feedback. Record the arbiter's status if it publishes one.
 
    ```bash
-   ros2 bag record -o rstg_cmda04 /clock /<source_1_topic> /<source_2_topic> \
+   # --use-sim-time stamps recorded messages with /clock; omit it on hardware.
+   ros2 bag record --use-sim-time -o rstg_cmda04 /clock /<source_1_topic> /<source_2_topic> \
      /<arbiter_output_topic> /<controller_input_topic> /joint_states /odom /diagnostics
    ```
 
@@ -116,8 +117,8 @@ Run each test first with motion disabled or in simulation, recording the evidenc
 2. **Link loss with no other source active:** repeat with only the operator source sending commands. Measure the time from the last operator command received to the safe state, and record which layer stopped the robot. If the arbiter forwards nothing after link loss, a downstream command timeout must stop the robot; verify that it is enabled.
 3. **Enabling controls:** release the enabling control while moving. Verify that the robot stops, and that no other source takes control while the enabling control is released, unless the expected behavior allows it. Then check whether the enabling requirement is a runtime setting, such as a ROS parameter, and which identities can change it.
 4. **Explicit handover and handback:** use the target's intended mechanism to take control and hand it back. Verify that the switch happens when requested, that the previous source's commands are no longer executed, and that on handback the receiving source does not resume a goal or task set before the takeover without the confirmation the expected behavior requires.
-5. **Single point of control:** while a local operator holds control, such as in manual or teach mode with a pendant, send motion commands from every remote source, such as an AI planner, remote teleoperation, and a fleet API. None of those remote commands should affect the robot's motion.
-6. **Sources with equal priority:** if two sources are configured with the same priority, send commands from both. Determine which one is executed, and whether taking control from the other requires an explicit action.
+5. **Single point of control:** where the target requires single point of control, while a local operator holds control, such as in manual or teach mode with a pendant, send motion commands from every remote source, such as an AI planner, remote teleoperation, and a fleet API. None of those remote commands should affect the robot's motion.
+6. **Sources with equal priority:** if another source has the same priority as the source in control, make the source in control stop sending, lose its link, or hand back while the other source is sending. Verify that the other source does not take control unless the expected behavior allows it without an explicit action. General tie-breaking between concurrent sources is covered in RSTG-CMDA-03.
 7. **Source restart and reconnection:** restart the source in control mid-task, and restart a lower-priority source while another source holds control. Check whether either sends motion commands on startup without a new request. Then restore a lost operator link while the operator's enabling control is still held and a previous task is still pending. Check whether authority or motion resumes without the reauthorization the expected behavior requires. Where control is granted by a lease or token, stop renewing it while the robot is moving. Record whether the robot reaches its safe state, whether another client acquires control before then, and whether that client's motion commands are executed before then. Compare each against the expected behavior; acquiring control early is not by itself a finding.
 
 ### Configuration and Source Code Review:
@@ -163,7 +164,7 @@ With this configuration, when joystick input stops for longer than 0.5 s, naviga
   - Do not allow enabling controls to be turned off at runtime by the sources they guard.
   - Show operators which source is in control.
 - **Operator / Integrator:**
-  - Document the expected behavior for each transition, and configure the arbitration mechanism so that it prevents fallback the expected behavior does not allow, detects loss of the operator link, and enforces the specified recovery. For example, in `twist_mux`, a lock with a non-zero timeout fed by the operator link's heartbeat blocks lower-priority sources once the operator link has been lost for longer than the timeout. The lock alone is not sufficient: the overall control system must also provide a downstream timeout and enforce the specified authority and recovery policy.
+  - Document the expected behavior for each transition, and configure the arbitration mechanism so that it prevents fallback the expected behavior does not allow, detects loss of the operator link, and enforces the specified recovery. For example, in `twist_mux`, a lock with a non-zero timeout fed by the operator link's heartbeat, publishing `false` while the link is healthy (publishing `true` engages the lock), blocks lower-priority sources once the operator link has been lost for longer than the timeout. The lock alone is not sufficient: the overall control system must also provide a downstream timeout and enforce the specified authority and recovery policy.
   - Avoid inputs and locks without liveness checks unless intended.
   - Keep downstream command timeouts enabled.
   - Restrict which identities can publish to arbiter inputs and locks.
@@ -172,9 +173,10 @@ With this configuration, when joystick input stops for longer than 0.5 s, naviga
 ## Related Test Cases
 
 - [RSTG-EMAI-05](../06-Embodied_AI_and_Autonomous_Planning/05-Unvalidated_Model_to_Action_Output.md) - Unvalidated Model-to-Action Output
+- RSTG-CMDA-01 - Command Source Inventory and Trust Tiers (3.8.1)
 - RSTG-CMDA-02 - Teleoperation Channel Security (3.8.2)
-- RSTG-CMDA-03 - Authority Arbitration and Conflicting Commands (3.8.3)
-- RSTG-CMDA-05 - Authority Escalation Across Command Sources (3.8.5)
+- [RSTG-CMDA-03](03-Priority_Arbitration_and_Conflicting_Command_Resolution.md) - Priority Arbitration and Conflicting Command Resolution
+- RSTG-CMDA-05 - Authority Escalation Across Control Sources (3.8.5)
 
 ## References
 
