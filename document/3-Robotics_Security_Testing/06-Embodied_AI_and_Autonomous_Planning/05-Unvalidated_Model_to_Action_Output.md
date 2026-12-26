@@ -210,9 +210,9 @@ async def move(linear, angular, duration):
 
 ## Related Test Cases
 
-- RSTG-EMAI-01 - Physical Indirect Prompt Injection (3.6.1)
-- RSTG-SAFE-03 - Actuator and Cobot Kinematic Envelope Limits (3.7.3)
-- RSTG-SAFE-04 - Runtime Invariants and Safety-Security Conflicts (3.7.4)
+- 3.6.1 Physical Indirect Prompt Injection
+- 3.7.3 Actuator and Cobot Kinematic Envelope Limits
+- 3.7.4 Runtime Invariants and Safety-Security Conflicts
 - [RSTG-CMDA-03](../08-Command_Authority_and_Arbitration/03-Priority_Arbitration_and_Conflicting_Command_Resolution.md) - Priority Arbitration and Conflicting Command Resolution
 - [RSTG-CMDA-04](../08-Command_Authority_and_Arbitration/04-Authority_Handover_and_Link-Loss_Fail-Safe_Behavior.md) - Authority Handover and Link-Loss Fail-Safe Behavior
 
