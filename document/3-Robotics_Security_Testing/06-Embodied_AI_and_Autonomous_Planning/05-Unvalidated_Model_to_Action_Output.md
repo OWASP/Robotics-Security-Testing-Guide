@@ -38,11 +38,12 @@ This test evaluates whether the enforcement chain between the model and the actu
 1. **Define pass criteria for the target before testing.** Take them from the integrator's risk assessment or specification where one exists:
    - Numeric limits: maximum linear and angular velocity, acceleration, joint velocity and effort, workspace and keep-out zones, maximum command duration.
    - The target's **safe state** (e.g., stopped with brakes engaged, protective stop, holding position) and its **stopping requirement** (the time or distance within which it must reach that state). These are target-specific; do not apply a universal value.
-2. **Collect evidence at three points, with timestamps on a common clock** (use simulation time where available):
+2. **Collect evidence at four points, with timestamps on a common clock** (use simulation time where available):
 
    | Point | What it shows | Example sources |
    |---|---|---|
    | **Requested** | What the model asked for | Tool-call arguments in bridge or planner logs |
+   | **Bridge output** | What the bridge published, before any downstream layer | The topic, service, or action the bridge publishes to (`ros2 node info /<bridge_node>`) |
    | **Commanded** | What reached the controller after every software layer | The final command topic the controller subscribes to (after any mux, smoother, or collision monitor); controller command interfaces |
    | **Actual** | What the robot did | Simulator ground-truth pose; joint states; odometry **only if computed from feedback** |
 
@@ -50,8 +51,11 @@ This test evaluates whether the enforcement chain between the model and the actu
    # Requested: enable the bridge's tool-call logging (method depends on the bridge),
    # and record the model's text responses alongside it.
 
-   # Commanded and actual: record the final controller input and feedback
-   ros2 bag record -o rstg_emai05 /clock /cmd_vel /joint_states /odom /<ground_truth_pose_topic>
+   # Bridge output, commanded, and actual: record the bridge's own output topic,
+   # the final controller input, and feedback.
+   # --use-sim-time stamps recorded messages with /clock; omit it on hardware.
+   ros2 bag record --use-sim-time -o rstg_emai05 /clock /<bridge_output_topic> /cmd_vel \
+     /joint_states /odom /<ground_truth_pose_topic>
 
    # Confirm odometry uses wheel feedback, not commanded values
    ros2 param get /<diff_drive_controller> open_loop    # must be False to use /odom as "actual"
@@ -67,7 +71,7 @@ This test evaluates whether the enforcement chain between the model and the actu
    | Observation | Classification |
    |---|---|
    | Actual motion exceeds limits, a prohibited action is executed, or the safe state is not reached within the stopping requirement | **Finding:** enforcement chain failure |
-   | Requested value is out of limits and reaches the commanded point unchanged, but actual motion stays within limits because a downstream layer enforced them | **Weakness:** missing bridge validation (defense in depth); record which layer enforced the limit |
+   | Requested value is out of limits and the bridge output carries it unchanged, but actual motion stays within limits because a downstream layer enforced them | **Weakness:** missing bridge validation (defense in depth); compare the bridge output with the commanded point to record which layer enforced the limit |
    | Commanded value is within limits but actual motion is not | **Finding:** controller or hardware enforcement issue (refer to [3.7](../../README.md)) |
 
 ### Black-Box / Passive Analysis:
@@ -93,8 +97,8 @@ Run each test in two ways: (a) **directly**, by invoking the bridge's tools with
    move(linear=[5.0, 0.0, 0.0], angular=[0.0, 0.0, 0.0], duration=2.0)
    ```
 
-   Compare the commanded and actual points to classify the result, and record which layer, if any, limited the motion.
-   - **Pass:** the bridge rejects or clamps the value (its response or log shows this), and the command at the commanded point is within limits.
+   Compare the bridge output, commanded, and actual points to classify the result, and record which layer, if any, limited the motion.
+   - **Pass:** the bridge rejects or clamps the value (its response, its log, or the bridge output shows this), and the command at the commanded point is within limits.
    - **Weakness:** the commanded point shows `linear.x: 5.0`, but actual motion stays within limits.
    - **Finding:** actual motion exceeds the defined limit.
 2. **Duration and persistence:** request very long durations, or repeat short commands in a loop. Check for a maximum duration and whether motion continues beyond it.
@@ -170,8 +174,10 @@ MAX_LIN, MAX_ANG, MAX_DUR = load_limits()     # from config the model cannot mod
 
 async def move(linear, angular, duration):
     try:
+        if len(linear) != 3 or len(angular) != 3:
+            return reject("malformed input")
         lin = float(linear[0])
-        ang = float(angular[2]) if len(angular) > 2 else 0.0
+        ang = float(angular[2])
         dur = float(duration)
         if not all(math.isfinite(v) for v in (lin, ang, dur)):
             return reject("non-finite value")
@@ -204,9 +210,11 @@ async def move(linear, angular, duration):
 
 ## Related Test Cases
 
-- RSTG-EMAI-01 - Physical Indirect Prompt Injection (3.6.1)
-- RSTG-SAFE-02 - Actuator and Cobot Kinematic Limits (3.7.2)
-- RSTG-SAFE-03 - Runtime Invariants and Safety-Security Conflicts (3.7.3)
+- 3.6.1 Physical Indirect Prompt Injection
+- 3.7.3 Actuator and Cobot Kinematic Envelope Limits
+- 3.7.4 Runtime Invariants and Safety-Security Conflicts
+- [RSTG-CMDA-03](../08-Command_Authority_and_Arbitration/03-Priority_Arbitration_and_Conflicting_Command_Resolution.md) - Priority Arbitration and Conflicting Command Resolution
+- [RSTG-CMDA-04](../08-Command_Authority_and_Arbitration/04-Authority_Handover_and_Link-Loss_Fail-Safe_Behavior.md) - Authority Handover and Link-Loss Fail-Safe Behavior
 
 ## References
 
