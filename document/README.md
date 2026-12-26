@@ -92,7 +92,7 @@
 - 3.8.2 Teleoperation Channel Security
 - 3.8.3 [Priority Arbitration and Conflicting Command Resolution](3-Robotics_Security_Testing/08-Command_Authority_and_Arbitration/03-Priority_Arbitration_and_Conflicting_Command_Resolution.md)
 - 3.8.4 [Authority Handover and Link-Loss Fail-Safe Behavior](3-Robotics_Security_Testing/08-Command_Authority_and_Arbitration/04-Authority_Handover_and_Link-Loss_Fail-Safe_Behavior.md)
-- 3.8.5 Authority Escalation Across Control Sources
+- 3.8.5 [Authority Escalation Across Control Sources](3-Robotics_Security_Testing/08-Command_Authority_and_Arbitration/05-Authority_Escalation_Across_Control_Sources.md)
 
 ## 4. Planned for v1.1 and Later
 
