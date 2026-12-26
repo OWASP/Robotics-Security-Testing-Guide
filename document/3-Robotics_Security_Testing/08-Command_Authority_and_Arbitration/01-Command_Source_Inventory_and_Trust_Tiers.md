@@ -24,7 +24,7 @@ This test compares three views of each entry: what the target declares, what its
 > **KINETIC RISK:** Active tests send motion and configuration commands. Follow Section 2.3 (Rules of Engagement and Kinetic Containment) before conducting active tests on hardware.
 
 > [!NOTE]
-> **Important Note:** This test starts from the enumeration in RSTG-INFO-03 (Network Service and API Footprinting) and RSTG-INFO-04 (Middleware Computational Graph Introspection) and determines which entries carry motion authority and for whom. Attacks on a channel, such as spoofing, replay, or bypassing middleware security, are covered in Section 3.3, RSTG-APPL-02, and RSTG-CMDA-02. Conflicts between active sources are covered in RSTG-CMDA-03, changes of control in RSTG-CMDA-04, and a source gaining authority beyond its tier in RSTG-CMDA-05. Safety-rated stop functions are outside the scope of this test.
+> **Important Note:** This test starts from the enumeration in Sections 3.1.3 (Network Service and API Footprinting) and 3.1.4 (Middleware Computational Graph Introspection) and determines which entries carry motion authority and for whom. Attacks on a channel, such as spoofing, replay, or bypassing middleware security, are covered in Sections 3.3 and 3.4.2, and in RSTG-CMDA-02. Conflicts between active sources are covered in RSTG-CMDA-03, changes of control in RSTG-CMDA-04, and a source gaining authority beyond its tier in RSTG-CMDA-05. Safety-rated stop functions are outside the scope of this test.
 
 ## Test Objectives
 
@@ -55,7 +55,7 @@ This test compares three views of each entry: what the target declares, what its
    | Maintainer | Arm, maintenance | Apply approved configuration to one component | Dispatch production tasks |
 
    If the target defines no roles, or no inventory of command sources, record that as a weakness and continue with the interfaces found.
-2. **Build the inventory.** Start from the RSTG-INFO-03 and RSTG-INFO-04 results and the target's launch files and deployment configuration, for each operating mode. For each interface that can cause or change motion, record:
+2. **Build the inventory.** Start from the results of Sections 3.1.3 and 3.1.4 and the target's launch files and deployment configuration, for each operating mode. For each interface that can cause or change motion, record:
    - The fully qualified name, the interface type (topic, action, service, parameter, gateway, or non-middleware), and the operation (for example, publish, send goal, cancel goal, call, or set).
    - The consumer and the resource it affects, and the class: direct motion, indirect motion, or authority-changing.
    - The identities that can reach it, at each hop: the person or process that originates the request, the identity a gateway authenticates, and the identity the consumer sees.
@@ -96,7 +96,7 @@ This test compares three views of each entry: what the target declares, what its
 
 ### Black-Box / Passive Analysis:
 
-- For each candidate interface from RSTG-INFO-04, list its endpoints, types, and the nodes behind them:
+- For each candidate interface from Section 3.1.4, list its endpoints, types, and the nodes behind them:
 
   ```bash
   ros2 topic info /<topic> --verbose
@@ -177,11 +177,11 @@ ros2 param set /controller_manager enforce_command_limits true
 
 ## Related Test Cases
 
-- RSTG-INFO-03 - Network Service and API Footprinting (3.1.3)
-- RSTG-INFO-04 - Middleware Computational Graph Introspection (3.1.4)
-- RSTG-MIDW-02 - DDS Security Plugin, Transport Encryption, and Access Control Bypass (3.3.2)
-- RSTG-MIDW-03 - Parameter Server, Action Server, and Node Lifecycle Manipulation (3.3.3)
-- RSTG-APPL-02 - Rosbridge and WebSocket Gateways (3.4.2)
+- 3.1.3 Network Service and API Footprinting
+- 3.1.4 Middleware Computational Graph Introspection
+- 3.3.2 DDS Security Plugin, Transport Encryption, and Access Control Bypass
+- 3.3.3 Parameter Server, Action Server, and Node Lifecycle Manipulation
+- 3.4.2 Rosbridge and WebSocket Gateways
 - RSTG-CMDA-02 - Teleoperation Channel Security (3.8.2)
 - [RSTG-CMDA-03](03-Priority_Arbitration_and_Conflicting_Command_Resolution.md) - Priority Arbitration and Conflicting Command Resolution
 - [RSTG-CMDA-04](04-Authority_Handover_and_Link-Loss_Fail-Safe_Behavior.md) - Authority Handover and Link-Loss Fail-Safe Behavior
