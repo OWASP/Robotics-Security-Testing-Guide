@@ -21,7 +21,7 @@ This test evaluates both prevention and detection. For each decision a source's 
 > **KINETIC RISK:** Exploitation produces unintended physical robot motion. Follow Section 2.3 (Rules of Engagement and Kinetic Containment) before conducting active tests on hardware.
 
 > [!NOTE]
-> **Important Note:** This test starts from the command source inventory and trust tiers established in RSTG-CMDA-01, and tests whether a source can make decisions beyond them. Which source wins while the set of active sources is stable is covered in RSTG-CMDA-03, and planned and unplanned changes of control in RSTG-CMDA-04. Obtaining another source's credentials, and attacks on a channel such as spoofing, replay, or bypassing middleware security, are covered in Section 3.3, RSTG-APPL-02, and RSTG-CMDA-02. Validation of AI model output is covered in RSTG-EMAI-05. Safety-rated stop functions are outside the scope of this test.
+> **Important Note:** This test starts from the command source inventory and trust tiers established in RSTG-CMDA-01, and tests whether a source can make decisions beyond them. Which source wins while the set of active sources is stable is covered in RSTG-CMDA-03, and planned and unplanned changes of control in RSTG-CMDA-04. Obtaining another source's credentials, and attacks on a channel such as spoofing, replay, or bypassing middleware security, are covered in Sections 3.3 and 3.4.2, and in RSTG-CMDA-02. Validation of AI model output is covered in RSTG-EMAI-05. Safety-rated stop functions are outside the scope of this test.
 
 ## Test Objectives
 
@@ -163,9 +163,9 @@ Whether a source may replace, cancel, or override another source's work depends 
 - RSTG-CMDA-02 - Teleoperation Channel Security (3.8.2)
 - [RSTG-CMDA-03](03-Priority_Arbitration_and_Conflicting_Command_Resolution.md) - Priority Arbitration and Conflicting Command Resolution
 - [RSTG-CMDA-04](04-Authority_Handover_and_Link-Loss_Fail-Safe_Behavior.md) - Authority Handover and Link-Loss Fail-Safe Behavior
-- RSTG-MIDW-02 - DDS Security Plugin, Transport Encryption, and Access Control Bypass (3.3.2)
-- RSTG-MIDW-03 - Parameter Server, Action Server, and Node Lifecycle Manipulation (3.3.3)
-- RSTG-APPL-02 - Rosbridge and WebSocket Gateways (3.4.2)
+- 3.3.2 DDS Security Plugin, Transport Encryption, and Access Control Bypass
+- 3.3.3 Parameter Server, Action Server, and Node Lifecycle Manipulation
+- 3.4.2 Rosbridge and WebSocket Gateways
 - [RSTG-EMAI-05](../06-Embodied_AI_and_Autonomous_Planning/05-Unvalidated_Model_to_Action_Output.md) - Unvalidated Model-to-Action Output
 
 ## References
