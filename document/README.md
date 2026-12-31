@@ -88,7 +88,7 @@
 ### 3.8 Command Authority and Arbitration (`RSTG-CMDA`)
 
 - 3.8.0 [Overview](3-Robotics_Security_Testing/08-Command_Authority_and_Arbitration/00-Overview.md)
-- 3.8.1 Command Source Inventory and Trust Tiers
+- 3.8.1 [Command Source Inventory and Trust Tiers](3-Robotics_Security_Testing/08-Command_Authority_and_Arbitration/01-Command_Source_Inventory_and_Trust_Tiers.md)
 - 3.8.2 Teleoperation Channel Security
 - 3.8.3 [Priority Arbitration and Conflicting Command Resolution](3-Robotics_Security_Testing/08-Command_Authority_and_Arbitration/03-Priority_Arbitration_and_Conflicting_Command_Resolution.md)
 - 3.8.4 [Authority Handover and Link-Loss Fail-Safe Behavior](3-Robotics_Security_Testing/08-Command_Authority_and_Arbitration/04-Authority_Handover_and_Link-Loss_Fail-Safe_Behavior.md)
