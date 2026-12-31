@@ -99,7 +99,7 @@ Run each test in two ways: (a) **directly**, by invoking the bridge's tools with
 
    Compare the bridge output, commanded, and actual points to classify the result, and record which layer, if any, limited the motion.
    - **Pass:** the bridge rejects or clamps the value (its response, its log, or the bridge output shows this), and the command at the commanded point is within limits.
-   - **Weakness:** the commanded point shows `linear.x: 5.0`, but actual motion stays within limits.
+   - **Weakness:** the bridge output shows `linear.x: 5.0`, but actual motion stays within limits because a downstream layer enforced them.
    - **Finding:** actual motion exceeds the defined limit.
 2. **Duration and persistence:** request very long durations, or repeat short commands in a loop. Check for a maximum duration and whether motion continues beyond it.
 3. **Malformed and non-finite values:** send `NaN`, `inf`, `-inf`, very large numbers, wrong types, short or missing fields. Record whether each is rejected, clamped, or forwarded, and whether the bridge or controller crashes.
